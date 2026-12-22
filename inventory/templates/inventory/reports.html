@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Reports</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #343a40;
+            color: white;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Inventory Reports & Analytics</h1>
+
+    <div class="report-card">
+        <h2>Total Products: {{ total_products }}</h2>
+        <h2>Total Stock Quantity: {{ total_stock }}</h2>
+        <h2>Low Stock Products: {{ low_stock }}</h2>
+        <h2>Total Stock Value: ₹{{ total_stock_value }}</h2>
+    </div>
+
+    <div class="report-card">
+        <h2>Product-wise Stock Report</h2>
+
+        <table>
+            <tr>
+                <th>Product Name</th>
+                <th>Product Code</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Stock Value</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.product_code }}</td>
+                <td>{{ product.category }}</td>
+                <td>₹{{ product.price }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>₹{{ product.stock_value }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No products available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <br>
+
+    <br><br>
+
+<a href="{% url 'export_excel' %}"
+   style="background-color: #198754;
+          color: white;
+          padding: 12px 20px;
+          border-radius: 5px;
+          text-decoration: none;">
+    Export to Excel
+</a>
+
+<br><br>
+<a href="{% url 'export_pdf' %}"
+   style="background-color: #dc3545;
+          color: white;
+          padding: 12px 20px;
+          border-radius: 5px;
+          text-decoration: none;">
+    Export to PDF
+</a>
+<br><br>
+    <a href="/">← Back to Dashboard</a>
+
+</body>
+</html>
